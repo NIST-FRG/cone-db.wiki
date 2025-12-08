@@ -1,4 +1,4 @@
-### Welcome to the cone-db wiki!
+**Welcome to the cone-db wiki!**
 
 This Github repository maintains the measurement data and metadata from 40+ years of cone calorimeter research at the National Institute of Standards and Technology, NIST (formerly the National Bureau of Standards, NBS).
 
