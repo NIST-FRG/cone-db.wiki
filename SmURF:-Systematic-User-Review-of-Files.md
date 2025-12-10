@@ -9,6 +9,8 @@ The major use of this data explorer will be for the Systematic User Review of Fi
 5. Within that repo is a requirements.txt files. In the terminal of VScode, pip install -r requirements.txt
     * Note: that this requirements file is relatively old, so it is possible  new packages are also needed. While running scripts, if you receive an error “ModuleNotFoundError: No module named [module]”, install that module (pip install [module]) and let us know so we can update the requirements.
 
+### Accessing 
+
 ### Workflow
 The general workflow for SmURFing is as follows:
 - Beginning of Day: Fetch/Merge the up to date version of the NIST-FRG/cone-db repo to your computer
