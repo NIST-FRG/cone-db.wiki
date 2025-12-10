@@ -13,4 +13,4 @@ A graphical user interface (GUI) for this dataset is available at **flammability
 If you are new to the project, a good place to start is [Git Notes: Getting Started](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started).
 
 ### Systematic User Review of Files (SmURFing)
-New researchers working on the cone data archaeology and archiving project are encouraged to read the [Systematic User Review of Files (SmURF)overview](https://github.com/NIST-FRG/cone-db/wiki/SmURF:-Systematic-User-Review-of-Files)
+New researchers working on the cone data archaeology and archiving project are encouraged to read the [Systematic User Review of Files (SmURF) overview](https://github.com/NIST-FRG/cone-db/wiki/SmURF:-Systematic-User-Review-of-Files)
