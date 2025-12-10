@@ -1,5 +1,6 @@
 ### Overview
-Describe the big picture of archaeology, parsing/repairing, connecting to reports, processing results
+The Cone Calorimeter was developed in 1982 as a mechanism to calculate the heat released by a burning material through oxygen consumption calorimetry. The Cone has since become ubiquitous in the field of Fire Protection Engineering, with thousands of tests being performed by dozens of institutions in the subsequent decades. The purpose of the SmURF process is to incorporate these years of data into a centralized repository. Raw test data will be parsed into a uniform format, repaired when nescessary, and linked to the publication it was collected for.Key features and statistics of the data will also be calculated.
+
 
 ### Getting Started
 0. Create a Github User Account
