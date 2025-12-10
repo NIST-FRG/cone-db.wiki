@@ -1,3 +1,6 @@
+### Overview
+Describe the big picture of archaeology, parsing/repairing, connecting to reports, processing results
+
 ### Getting Started
 0. Create a Github User Account
 1. [Install Git Bash; Fork and clone the cone-db repo](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started)
@@ -7,15 +10,20 @@
 5. Within that repo is a requirements.txt files. In the terminal of VScode, pip install -r requirements.txt
     * Note: that this requirements file is relatively old, so it is possible new packages are also needed. While running scripts, if you receive an error “ModuleNotFoundError: No module named [module]”, install that module (pip install [module]) and let us know so we can update the requirements.
 
-### Repository Data Structure
+### Structure of the Database
+Add 3-4 line overview of what's here, link the text below to a new wiki-page 
+
+<move text below to new wiki page>
 The cone database repository generally consists of two stages of data for each test: **Parsed** and **Prepared-Final**
 - Every test consists of two files: a csv data file located in the folder **Exp-Data_Parsed** or **Exp-Data_Prepared_Final** and a json metadata file stored within the **Parsed** or **Prepared-Final** subfolder of the **Metadata** folder.
 - **Parsed** data is pulled from device/source specific data files with that file's original test name
 - **Prepared-Final** data has undergone the SmURF process, during which it is given a unique, uniformly formatted test name that can be processed within the greater Material Flammability Database
 - For a more detailed description of the data processing workflow, see the [Scripts README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/README.md)
+<move text above to new wiki page>
 
-
-### SmURF Workflow
+### Daily Workflow
+The general day-of workflow for SmURFing is described: [link to wiki page]
+<move text below to new wiki page>
 The general workflow for SmURFing is as follows:
 - Beginning of Day: In Git Bash, fetch/merge the up-to-date version of the NIST-FRG/cone-db repo to your computer
 - To access the data explorer, <ins>Navigate the terminal to /cone-db/scripts/Cone_Explorer</ins> and run:
@@ -28,3 +36,4 @@ python -m streamlit run Cone_Main.py
 - Push your edited files up to the GitHub website. In the comments of your pull request, write a summary of what you have done for record keeping. For example, if you delete a file, write "Test #### deleted because *reason*." If a file is SmURFed successfully, write "Test #### connected to x report, SmURF to file *filename*".
 - Merge the pull request for other users to pull in the next day
 - More detailed instructions on how to use the SmURF Editor and data explorer as a whole are located in the [Explorer README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/Cone_Explorer/README.md)
+<move text above to new wiki page>
