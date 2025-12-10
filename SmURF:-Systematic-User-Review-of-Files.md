@@ -4,7 +4,7 @@ The major use of this data explorer will be for the Systematic User Review of Fi
 0. Create a Github User Account
 1. [Install Git Bash; Fork and clone the cone-db repo](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started)
 2. [Install Python 3.13](https://www.python.org/downloads/)
-3. Install VS code/set up
+3. [Install VS code and follow local instructions to set up](https://code.visualstudio.com/download)
 4. Within that repo is a requirements.txt files. In the terminal of VScode, pip install -r requirements.txt
     * Note: that this requirements file is relatively old, so it is possible  new packages are also needed. While running scripts, if you receive an error “ModuleNotFoundError: No module named [module]”, install that module (pip install [module]) and let us know so we can update the requirements.
 
