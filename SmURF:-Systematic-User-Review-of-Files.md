@@ -6,10 +6,7 @@ The Cone Calorimeter was developed in 1982 as a mechanism to calculate the heat 
 0. Create a Github User Account
 1. [Install Git Bash; Fork and clone the cone-db repo](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started)
 2. [Install Python 3.13](https://www.python.org/downloads/)
-3. [Install VS code and follow local instructions to set up](https://code.visualstudio.com/download)
-4. Within the terminal in VS Code, run the command `pip --version` to check that pip (the module installer) is present. If you do not have pip (most python installers add it automatically), run the command `python -m ensurepip --upgrade`. 
-5. Within that repo is a requirements.txt files. In the terminal of VScode, pip install -r requirements.txt
-    * Note: that this requirements file is relatively old, so it is possible new packages are also needed. While running scripts, if you receive an error “ModuleNotFoundError: No module named [module]”, install that module (pip install [module]) and let us know so we can update the requirements.
+3. Follow [these instructions](link) to install and set up VS Code
 
 ### Structure of the Database
 Add 3-4 line overview of what's here, link the text below to a new wiki-page 
