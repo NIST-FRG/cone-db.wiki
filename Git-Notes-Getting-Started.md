@@ -61,7 +61,8 @@ This method is ideal if you already have the application open. Using the github 
 1. Open GitHub Desktop and make sure you're logged in.
 2. Go to the top menu bar and select File, then click Clone Repository.
 3. In the "Clone a Repository" window click the GitHub.com or GitHub Enterprise tab to see a list of your available repositories. Click the desired repository from the list.
-4. Make sure your local path looks something like: ..\Github\NIST-FRG\
+4. Make sure your local path looks something like: C:\Users\itl2\Documents\Github\NIST-FRG\cone-db
+   * Make sure this path is on a *local hard drive* (emphasis on C:\Users\..), NOT a cloud location (Onedrive, etc.). This is critical for Git tracking of files.
 5. Click the Clone button at the bottom of the window to start the process. 
 6. Once cloned, you will have a full local copy of the repository.GitHub Desktop can help you sync changes (push and pull) between your local and the remote version but we'd prefer you follow the worflow below (e.g., using the Git Bash Terminal). 
 
