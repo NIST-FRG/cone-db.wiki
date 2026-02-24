@@ -1,6 +1,7 @@
-[Install VS code and follow local instructions to set up](https://code.visualstudio.com/download)
+[Install VS Code and follow local instructions to set up](https://code.visualstudio.com/download)
+[Install Python 3.12.10 for using a 64 bit installer for both Windows and Mac](https://www.python.org/downloads/release/python-31210/)
 
-Within the terminal in VS Code, run the command pip --version to check that pip (the module installer) is present. If you do not have pip (most python installers add it automatically), run the command python -m ensurepip --upgrade.
+Open VS Code, then select File/Open Folder. Open the cone-db root folder.
+In the extensions tab on the left sidebar (4 squares with the top right rotated 45 degrees), look up and download the Python extension (it is the most popular one).
 
-Within that repo is a requirements.txt files. In the terminal of VScode, pip install -r requirements.txt
-Note: that this requirements file is relatively old, so it is possible new packages are also needed. While running scripts, if you receive an error “ModuleNotFoundError: No module named [module]”, install that module (pip install [module]) and let us know so we can update the requirements.
+TO BE CONTINUED
