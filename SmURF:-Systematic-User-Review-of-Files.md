@@ -5,7 +5,7 @@ The Cone Calorimeter was developed in 1982 as a mechanism to calculate the heat 
 ### Getting Started
 0. Create a Github User Account
 1. [Install Git Bash; Fork and clone the cone-db repo](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started)
-2. [Install Python 3.12](https://www.python.org/downloads/)
+2. [Install Python 3.12](https://www.python.org/downloads/release/python-31210/)
 3. Follow [these instructions](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) to install and set up VS Code
 
 ### Role of SmURF in Data Processing
