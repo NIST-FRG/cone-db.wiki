@@ -1,6 +1,7 @@
 ## Starting Up
 
 [Install VS Code and follow local instructions to set up](https://code.visualstudio.com/download)
+
 [Install Python 3.12.10 for using a 64 bit installer for both Windows and Mac](https://www.python.org/downloads/release/python-31210/)
 
 Open VS Code, then select File/Open Folder. Open the cone-db root folder.
@@ -40,6 +41,6 @@ To install the required packages, enter the command:
 
 ```
 python -m pip install -r requirements.txt (Windows)
-python3 -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt (Mac)
 
 ```
