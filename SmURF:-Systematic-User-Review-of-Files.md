@@ -15,7 +15,6 @@ The cone database repository consists of two stages of data for each test: **Par
 - For a more detailed description of the data processing workflow, see the [Scripts README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/README.md)
 
 ### Daily Workflow
-The general workflow for SmURFing is as follows:
 The daily workflow for SmURFing is as follows:
 - Beginning of Day: In git bash (or terminal on Mac), cd into the cone-db directory, and pull in any upstream changes using the following command. Any changes to the scripts or files SmURFed by others will be brought into your local repo.
 ```
@@ -46,8 +45,21 @@ python3 -m streamlit run Cone_Main.py (Mac)
 - SmURFing a file: Files are to be processed one at a time in order to correct/fill out their data and metadata as needed. Further details on these steps and how to use the SmURF Editor are available in the [Cone Explorer README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/Cone_Explorer/README.md) and as notes at the bottom of the Editor page.
      - Open up to a test you are ready to SmURF either from your Queue or via the search bar at the top of the page
      - First, review the data available. Specifically, look at HRR and Mass (or HRRPUA/MassPUA if the base signals are not available). Only clip/modify data that is obvioulsy incorrect. For example, if there is a single point spike, if mass starts at zero and shoots up, etc... Be incredibly conservative in this step. If you are not sure, do nothing.
-     - Next, review the metadata. In general, make sure there are no typos, every attribute is with the right key (ex. the date will sometimes pop up in the material name field). Following this, try to fill in as many metadata fields as you can. The relative importance of each item is listed in the Metadata Cheat Sheet ****INSERT LINK****.
+     - Next, review the metadata. In general, make sure there are no typos, every attribute is with the right key (ex. the date will sometimes pop up in the material name field). Following this, try to fill in as many metadata fields as you can. The relative importance of each item is listed in the [Metadata Cheat Sheet](https://github.com/NIST-FRG/cone-db/wiki/Metadata-Cheat-Sheet). When filling out metadata, look at the comments item and through the report itself to find the correct information.
+     - When inputting metadata, be sure to click the "Save Metadata" button occasionally, especially if you are going to change tabs or close out in the middle of processing a test. This will ensure changes you have made remain.
+     - When you have finished processing a test, make sure you have given it a material ID that links to the publication/report and that all changes are saved. Click the "Export Data and Metadata" button to move the test from your explorer to the prepared-final stage of processing. A csv data file containing your edited data and a json metadata file containing your updated metadata are created, both with the naming convention <materialID>_<heatflux>_<vert/hor>_R<replicate#>. The parsed metadata file is also updated so its contents match that of the prepared version, but it keeps the original file name.
 
-     
+- Sending files to the upstream repository: You have now SmURFed several tests, and they have been prepared in your local clone of the repo. You now must send them upstream so everyone will have your changes.
+     - For each test you modify, there are three files which must be version controlled: the prepared final csv data file and both the parsed and prepared final versions of the metadata. Relative to the cone-db directory, these tests can be found in the following locations, where <original source> refers to the value of the metadata item "Original Source."
+          - Prepared Data: Exp-Data_Prepared-Final/<original source>/<newfilename>.csv
+          - Prepared Metadata: Metadata/Prepared-Final/<original source>/<newfilename>.json
+          - Parsed Metadata: Metadata/Parsed/<original source>/<oldfilename>.json    
+     - For example, the test 18110048 was SmURFed to RedCedar_50kW_vert_R1. The tests were performed on the white FTT cone in 2018. The three files that were pushed to GitHub were:
+          - Prepared Data: Exp-Data_Prepared-Final/FTT-White/2018/RedCedar_50kW_vert_R1.csv
+          - Prepared Metadata: Metadata/Prepared-Final/FTT-White/2018/RedCedar_50kW_vert_R1.json
+          - Parsed Metadata: Metadata/Parsed/FTT-White/2018/18110048.json   
 
-
+     - To push these files, cd into the cone-db directory in git bash (or terminal on Mac). For each file you want to push, you must run the command 
+```
+git add <relative file path to base directory>
+`````
