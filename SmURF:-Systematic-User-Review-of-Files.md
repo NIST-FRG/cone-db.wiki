@@ -25,3 +25,17 @@ git pull upstream main
 ```
 & <path_to_your_conedb>\cone-db\venv\Scripts\Activate.ps1  
 ```
+- From the root cone-db directory, enter the Cone Explorer subdirectory.
+```
+cd scripts/Cone_Explorer
+```
+- Start up the explorer by running the command.
+```
+python -m streamlit run Cone_Main.py (windows)
+python3 -m streamlit run Cone_Main.py (Mac)
+```
+- On the explorer website, go to the SmURF Editor tab and click the "Import Data To Explorer" button. This button will pull the up-to-date versions of test data and metadata into your explorer. Tests that have been deemed bad will be removed from the explorer. Tests that have been SmURFed are updated. Tests that have been modified by you but not yet exported will show a warning saying that differences exist. Assuming you follow SmURF protocol and don't leave a test mid processing, this should not show up.
+     - If you ever want to reset your "live" explorer data (i.e., you've made and saved many changes you don't want), click the "Clear Explorer Data"    button to remove your live folder. Reimport the data after that.
+
+-
+
