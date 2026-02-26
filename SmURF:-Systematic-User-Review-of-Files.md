@@ -60,15 +60,14 @@ python3 -m streamlit run Cone_Main.py (Mac)
           - Parsed Metadata: Metadata/Parsed/FTT-White/2018/18110048.json   
 
      - To push these files, cd into the cone-db directory in git bash (or terminal on Mac). For each file you want to push, you must run the command:
-```
+
 git add <relative file path to base directory>
-```
+
      - Once all files have been added, (you can check this by running the `git status` command- see the section of [Git Notes](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started) on updating the central repo for detailed instructions on this), run the following commands to create your commit and push it to the online version of your fork.
 
-```
 git commit -m "<Message about the commit>"
 git push origin main
-```
+
      - Go to your fork page on the GitHub website. You will see a message saying, "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
      - You will be brought to a page where you can see what changes were made. Review them to ensure they are correct, then click the green "Create Pull Request."
      - Add a description of what changes were made and click "Create pull request" again. This request will be merged into the central repo by an admin.
