@@ -138,6 +138,8 @@ When you have made changes to a file that you would like to go to the central re
 4. Once all of the files you want have been staged, enter the command '$ git commit -m "what you did". This will package all staged changes into an official version controlled state that can go to the other repos.
 5. Enter the command "$ git push origin main" to send that commit to your online fork, updating it.
 6. Go to your fork page on the github website. You will see a message saying "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
+
 7.You will be brought to a page where you can see what changes were made. Review them to enusre they are correct, then click the green "Create Pull Request."
+
 8. Add a description of what changes were made, and click "Create pull request" again. This request will be merged into the central repo by an admin.
 
