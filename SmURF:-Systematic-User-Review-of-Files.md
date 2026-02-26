@@ -37,5 +37,17 @@ python3 -m streamlit run Cone_Main.py (Mac)
 - On the explorer website, go to the SmURF Editor tab and click the "Import Data To Explorer" button. This button will pull the up-to-date versions of test data and metadata into your explorer. Tests that have been deemed bad will be removed from the explorer. Tests that have been SmURFed are updated. Tests that have been modified by you but not yet exported will show a warning saying that differences exist. Assuming you follow SmURF protocol and don't leave a test mid processing, this should not show up.
      - If you ever want to reset your "live" explorer data (i.e., you've made and saved many changes you don't want), click the "Clear Explorer Data"    button to remove your live folder. Reimport the data after that.
 
--
+-Queueing files to SmURF: The main way we will process files is by first finding a NIST publication/report using the Cone Calorimeter, then finding tests that were performed for it.
+     - Go to the metadata search page of the explorer website. Change the SmURF status (the dropdown bar at the top of the page) to not SmURFed.
+     - In the search bar, using the report you are working on, look up key words to find tests from that report. These could be unique material names/codes, test dates (should be before publication date, within a few years), conditions, comments, etc... There is now exact science to this so it may take a little practice. Tests with similar test numbers can typically be assumed to go together.
+     - For each test you find that corresponds to your report, click the "Add to Queue" checkbox in the metadata search table. 
+     - Once you have queued your tests, re-enter the SmURF editor tab, and click the "Show only queued tests" checkbox in the sidebar to only work with those tests
+
+- SmURFing a file: Files are to be processed one at a time in order to correct/fill out their data and metadata as needed. Further details on these steps and how to use the SmURF Editor are available in the [Cone Explorer README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/Cone_Explorer/README.md) and as notes at the bottom of the Editor page.
+     - Open up to a test you are ready to SmURF either from your Queue or via the search bar at the top of the page
+     - First, review the data available. Specifically, look at HRR and Mass (or HRRPUA/MassPUA if the base signals are not available). Only clip/modify data that is obvioulsy incorrect. For example, if there is a single point spike, if mass starts at zero and shoots up, etc... Be incredibly conservative in this step. If you are not sure, do nothing.
+     - Next, review the metadata. In general, make sure there are no typos, every attribute is with the right key (ex. the date will sometimes pop up in the material name field). Following this, try to fill in as many metadata fields as you can. The relative importance of each item is listed in the Metadata Cheat Sheet ****INSERT LINK****.
+
+     
+
 
