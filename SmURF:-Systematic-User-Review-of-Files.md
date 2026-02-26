@@ -60,9 +60,9 @@ python3 -m streamlit run Cone_Main.py (Mac)
           - Parsed Metadata: Metadata/Parsed/FTT-White/2018/18110048.json   
 
      - To push these files, cd into the cone-db directory in git bash (or terminal on Mac). For each file you want to push, you must run the command:
-
-git add <relative file path to base directory>
-
+```
+git add path/to/file
+```
      - Once all files have been added, (you can check this by running the `git status` command- see the section of [Git Notes](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started) on updating the central repo for detailed instructions on this), run the following commands to create your commit and push it to the online version of your fork.
 
 git commit -m "<Message about the commit>"
