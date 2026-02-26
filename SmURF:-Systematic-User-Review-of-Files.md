@@ -20,7 +20,7 @@ The daily workflow for SmURFing is as follows:
 ```
 git pull upstream main
 ```
-- Enter the cone-db directory directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace <path_to_your_conedb> with the rest of the file path.
+- Enter the cone-db directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace <path_to_your_conedb> with the rest of the file path.
 ```
 & <path_to_your_conedb>\cone-db\venv\Scripts\Activate.ps1  
 ```
@@ -44,7 +44,7 @@ python3 -m streamlit run Cone_Main.py (Mac)
 
 - SmURFing a file: Files are to be processed one at a time in order to correct/fill out their data and metadata as needed. Further details on these steps and how to use the SmURF Editor are available in the [Cone Explorer README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/Cone_Explorer/README.md) and as notes at the bottom of the Editor page.
      - Open up to a test you are ready to SmURF either from your Queue or via the search bar at the top of the page
-     - First, review the data available. Specifically, look at HRR and Mass (or HRRPUA/MassPUA if the base signals are not available). Only clip/modify data that is obvioulsy incorrect. For example, if there is a single point spike, if mass starts at zero and shoots up, etc... Be incredibly conservative in this step. If you are not sure, do nothing.
+     - First, review the data available. Specifically, look at HRR and Mass (or HRRPUA/MassPUA if the base signals are not available). Only clip/modify data that is obviously incorrect. For example, if there is a single point spike, if mass starts at zero and shoots up, etc... Be incredibly conservative in this step. If you are not sure, do nothing.
      - Next, review the metadata. In general, make sure there are no typos, every attribute is with the right key (ex. the date will sometimes pop up in the material name field). Following this, try to fill in as many metadata fields as you can. The relative importance of each item is listed in the [Metadata Cheat Sheet](https://github.com/NIST-FRG/cone-db/wiki/Metadata-Cheat-Sheet). When filling out metadata, look at the comments item and through the report itself to find the correct information.
      - When inputting metadata, be sure to click the "Save Metadata" button occasionally, especially if you are going to change tabs or close out in the middle of processing a test. This will ensure changes you have made remain.
      - When you have finished processing a test, make sure you have given it a material ID that links to the publication/report and that all changes are saved. Click the "Export Data and Metadata" button to move the test from your explorer to the prepared-final stage of processing. A csv data file containing your edited data and a json metadata file containing your updated metadata are created, both with the naming convention <materialID>_<heatflux>_<vert/hor>_R<replicate#>. The parsed metadata file is also updated so its contents match that of the prepared version, but it keeps the original file name.
@@ -59,7 +59,15 @@ python3 -m streamlit run Cone_Main.py (Mac)
           - Prepared Metadata: Metadata/Prepared-Final/FTT-White/2018/RedCedar_50kW_vert_R1.json
           - Parsed Metadata: Metadata/Parsed/FTT-White/2018/18110048.json   
 
-     - To push these files, cd into the cone-db directory in git bash (or terminal on Mac). For each file you want to push, you must run the command 
+     - To push these files, cd into the cone-db directory in git bash (or terminal on Mac). For each file you want to push, you must run the command:
 ```
 git add <relative file path to base directory>
-`````
+```
+     - Once all files have been added, (you can check this by running the `git status` command- see the section of [Git Notes](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started) on updating the central repo for detailed instructions on this), run the following commands to create your commit and push it to the online version of your fork.
+```
+git commit -m "<Message about the commit>"
+git push origin main
+```
+    - Go to your fork page on the GitHub website. You will see a message saying, "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
+     - You will be brought to a page where you can see what changes were made. Review them to ensure they are correct, then click the green "Create Pull Request."
+     - Add a description of what changes were made and click "Create pull request" again. This request will be merged into the central repo by an admin.
