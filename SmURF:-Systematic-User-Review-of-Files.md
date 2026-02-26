@@ -16,14 +16,12 @@ The cone database repository consists of two stages of data for each test: **Par
 
 ### Daily Workflow
 The general workflow for SmURFing is as follows:
-- Beginning of Day: In Git Bash, fetch/merge the up-to-date version of the NIST-FRG/cone-db repo to your computer
-- To access the data explorer, <ins>Navigate the terminal to /cone-db/scripts/Cone_Explorer</ins> and run:
+The daily workflow for SmURFing is as follows:
+- Beginning of Day: In git bash (or terminal on Mac), cd into the cone-db directory, and pull in any upstream changes using the following command. Any changes to the scripts or files SmURFed by others will be brought into your local repo.
 ```
-python -m streamlit run Cone_Main.py
+git pull upstream main
 ```
-- Navigate to the **SmURF Editor** page on the sidebar of the streamlit website and click `Import Data` to pull a copy of the updated repository data to your local explorer.
-- SmURF files: correct metadata, adjust data, link to reports, generate material ID, note as a bad test. Save your edits in the explorer throughout the day. When modifications to a test are complete, click `Export Data and Metadata` in the sidebar to export to the Prepared-Final stage.
-- End of Day: Wrap up SmURFing any tests that are still being done. Do NOT leave a test midway through review overnight, as this will lead to potential merge conflicts. Instead, finish and export test or revert it to Parsed. 
-- Push your edited files up to the GitHub website. In the comments of your pull request, write a summary of what you have done for record keeping. For example, if you delete a file, write "Test #### deleted because *reason*." If a file is SmURFed successfully, write "Test #### connected to x report, SmURF to file *filename*".
-- Merge the pull request for other users to pull in the next day
-- More detailed instructions on how to use the SmURF Editor and data explorer as a whole are located in the [Explorer README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/Cone_Explorer/README.md)
+- Enter the cone-db directory directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace <path_to_your_conedb> with the rest of the file path.
+```
+& <path_to_your_conedb>\cone-db\venv\Scripts\Activate.ps1  
+```
