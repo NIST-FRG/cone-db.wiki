@@ -1,4 +1,5 @@
 # Metadata Key Documentation
+All other metadata fields are editable but not required. If you are able to fill them in great, but if not don't stress.
 
 ## CRITICAL
 These fields are required and must be filled out correctly.
