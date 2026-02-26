@@ -64,6 +64,7 @@ python3 -m streamlit run Cone_Main.py (Mac)
 git add <relative file path to base directory>
 ```
      - Once all files have been added, (you can check this by running the `git status` command- see the section of [Git Notes](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started) on updating the central repo for detailed instructions on this), run the following commands to create your commit and push it to the online version of your fork.
+
 ```
 git commit -m "<Message about the commit>"
 git push origin main
