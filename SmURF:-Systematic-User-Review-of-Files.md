@@ -20,9 +20,9 @@ The daily workflow for SmURFing is as follows:
 ```
 git pull upstream main
 ```
-- Enter the cone-db directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace <path_to_your_conedb> with the rest of the file path.
+- Enter the cone-db directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace *path_to_your_conedb* with the rest of the file path.
 ```
-& <path_to_your_conedb>\cone-db\venv\Scripts\Activate.ps1  
+& *path_to_your_conedb>*\cone-db\venv\Scripts\Activate.ps1  
 ```
 - From the root cone-db directory, enter the Cone Explorer subdirectory.
 ```
@@ -47,13 +47,13 @@ python3 -m streamlit run Cone_Main.py (Mac)
      - First, review the data available. Specifically, look at HRR and Mass (or HRRPUA/MassPUA if the base signals are not available). Only clip/modify data that is obviously incorrect. For example, if there is a single point spike, if mass starts at zero and shoots up, etc... Be incredibly conservative in this step. If you are not sure, do nothing.
      - Next, review the metadata. In general, make sure there are no typos, every attribute is with the right key (ex. the date will sometimes pop up in the material name field). Following this, try to fill in as many metadata fields as you can. The relative importance of each item is listed in the [Metadata Cheat Sheet](https://github.com/NIST-FRG/cone-db/wiki/Metadata-Cheat-Sheet). When filling out metadata, look at the comments item and through the report itself to find the correct information.
      - When inputting metadata, be sure to click the "Save Metadata" button occasionally, especially if you are going to change tabs or close out in the middle of processing a test. This will ensure changes you have made remain.
-     - When you have finished processing a test, make sure you have given it a material ID that links to the publication/report and that all changes are saved. Click the "Export Data and Metadata" button to move the test from your explorer to the prepared-final stage of processing. A csv data file containing your edited data and a json metadata file containing your updated metadata are created, both with the naming convention <materialID>_<heatflux>_<vert/hor>_R<replicate#>. The parsed metadata file is also updated so its contents match that of the prepared version, but it keeps the original file name.
+     - When you have finished processing a test, make sure you have given it a material ID that links to the publication/report and that all changes are saved. Click the "Export Data and Metadata" button to move the test from your explorer to the prepared-final stage of processing. A csv data file containing your edited data and a json metadata file containing your updated metadata are created, both with the naming convention *materialID*_*heatflux*_*vert/hor*_R*replicate#*. The parsed metadata file is also updated so its contents match that of the prepared version, but it keeps the original file name.
 
 - Sending files to the upstream repository: You have now SmURFed several tests, and they have been prepared in your local clone of the repo. You now must send them upstream so everyone will have your changes.
-     - For each test you modify, there are three files which must be version controlled: the prepared final csv data file and both the parsed and prepared final versions of the metadata. Relative to the cone-db directory, these tests can be found in the following locations, where <original source> refers to the value of the metadata item "Original Source."
-          - Prepared Data: Exp-Data_Prepared-Final/<original source>/<newfilename>.csv
-          - Prepared Metadata: Metadata/Prepared-Final/<original source>/<newfilename>.json
-          - Parsed Metadata: Metadata/Parsed/<original source>/<oldfilename>.json    
+     - For each test you modify, there are three files which must be version controlled: the prepared final csv data file and both the parsed and prepared final versions of the metadata. Relative to the cone-db directory, these tests can be found in the following locations, where *original source* refers to the value of the metadata item "Original Source."
+          - Prepared Data: Exp-Data_Prepared-Final/*original source*/*newfilename*.csv
+          - Prepared Metadata: Metadata/Prepared-Final/*original source*/*newfilename*.json
+          - Parsed Metadata: Metadata/Parsed/*original source*/*oldfilename*.json    
      - For example, the test 18110048 was SmURFed to RedCedar_50kW_vert_R1. The tests were performed on the white FTT cone in 2018. The three files that were pushed to GitHub were:
           - Prepared Data: Exp-Data_Prepared-Final/FTT-White/2018/RedCedar_50kW_vert_R1.csv
           - Prepared Metadata: Metadata/Prepared-Final/FTT-White/2018/RedCedar_50kW_vert_R1.json
@@ -65,7 +65,7 @@ git add path/to/file
 ```
      - Once all files have been added, (you can check this by running the `git status` command- see the section of [Git Notes](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started) on updating the central repo for detailed instructions on this), run the following commands to create your commit and push it to the online version of your fork.
 
-git commit -m "<Message about the commit>"
+git commit -m "*Message about the commit*"
 git push origin main
 
      - Go to your fork page on the GitHub website. You will see a message saying, "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
