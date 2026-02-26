@@ -69,6 +69,6 @@ git add <relative file path to base directory>
 git commit -m "<Message about the commit>"
 git push origin main
 ```
-    - Go to your fork page on the GitHub website. You will see a message saying, "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
+     - Go to your fork page on the GitHub website. You will see a message saying, "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
      - You will be brought to a page where you can see what changes were made. Review them to ensure they are correct, then click the green "Create Pull Request."
      - Add a description of what changes were made and click "Create pull request" again. This request will be merged into the central repo by an admin.
