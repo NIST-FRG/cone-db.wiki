@@ -26,6 +26,7 @@ These fields should be filled out when available.
 | Separation (mm) | Float |
 | t_ignition (s) | Float |
 | t_flameout (s) | Float |
+| Report Name | String |
 
 ---
 
