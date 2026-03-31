@@ -20,6 +20,7 @@ The daily workflow for SmURFing is as follows:
 ```
 git pull upstream main
 ```
+- Note that if you have an existing version of a parsed metadata file that someone else SmURFed and commited to the repo, you may recieve an error saying that your changes to those files will be overwritten, and that the pull was aborted. In that case, simply delete those files, and you will be able to pull in the up-to-date versions.
 - Enter the cone-db directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace *path_to_your_conedb* with the rest of the file path.
 ```
 & *path_to_your_conedb>*\cone-db\venv\Scripts\Activate.ps1  
@@ -73,4 +74,11 @@ python3 -m streamlit run Cone_Main.py (Mac)
      ```
 - Go to your fork page on the GitHub website. You will see a message saying, "This branch is 1 commit ahead of NIST-FRG/cone-db:main." Click the word commit, which should be a hyperlink.
 - You will be brought to a page where you can see what changes were made. Review them to ensure they are correct, then click the green "Create Pull Request."
-- Add a description of what changes were made and click "Create pull request" again. This request will be merged into the central repo by an admin.
+- Add a description of what changes were made and click "Create pull request" again. This request will be merged into the central repo by an admin if performed correctly.
+- If your pull request is denied (i.e., there was an error in your work), you will need to revert the commit(s) locally and try again. To do this, in git bash enter the command
+
+```
+git reset HEAD~#
+```
+where # is the number of commits within your pull request. This will revert those commits and unadd all of the files from your staging area. All of the changes you made to the files will still exist. You can then make the necessary corrections and redo your commit and pull request.
+- To re-SmURF a file, you can add it to the Queue in metadata search in 2 ways. One is to set the status to SmURFed and find the new file name you created. Do this for minor changes where the file name will remain the same. The other is to set the status to All (Parsed Versions) and queue the original testname. This can be done in all cases. In both cases, the parsed version of the file located within your explorer will be added to the Queue to be modified.
