@@ -133,7 +133,7 @@ If you would like to simply take the upstream version of a file or folder, you c
 #### Updating the central repo
 When you have made changes to a file that you would like to go to the central repository, you must commit them and create a pull request. The following assumes you have already updated your repo via git pull.
 1. In bash/terminal, cd into the cone-db directory.
-2. Enter the command '$ git status' to see how your local repo compares to the origin. It also shows version-controlled files that have been modified in red, followed by untracked files in red. If you are in a subfolder of the repo, '$ git status *' will limit the output to that subfolder.
+2. Enter the command '$ git status' to see how your local repo compares to the origin. It also shows version-controlled files that have been modified in red, followed by untracked files in red. If you are in a subfolder of the repo, '$ git status *' will limit the output to that subfolder. The command 'git status -uno' will show the status of all files in the repo that are tracked.
 3. Stage the files you want to push using the command '$ git add path/to/file'. When you use git status again, these files will appear in green as being staged to commit.
 4. Once all of the files you want have been staged, enter the command '$ git commit -m "what you did". This will package all staged changes into an official version controlled state that can go to the other repos.
 5. Enter the command "$ git push origin main" to send that commit to your online fork, updating it.
