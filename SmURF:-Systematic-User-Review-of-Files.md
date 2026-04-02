@@ -16,11 +16,12 @@ The cone database repository consists of two stages of data for each test: **Par
 
 ### Daily Workflow
 The daily workflow for SmURFing is as follows:
-- Beginning of Day: In git bash (or terminal on Mac), cd into the cone-db directory, and pull in any upstream changes using the following command. Any changes to the scripts or files SmURFed by others will be brought into your local repo.
+- Beginning of Day: In git bash (or terminal on Mac), cd into the cone-db directory, and pull in any upstream changes using the following command. Any changes to the scripts or files SmURFed by others will be brought into your local repo. For safety, immediately push these changes to your online fork.
 ```
 git pull upstream main
+git push origin main
 ```
-- Note that if you have an existing version of a parsed metadata file that someone else SmURFed and commited to the repo, you may recieve an error saying that your changes to those files will be overwritten, and that the pull was aborted. In that case, simply delete those files, and you will be able to pull in the up-to-date versions.
+- Note that if you have an existing version of a parsed metadata file that someone else SmURFed and committed to the repo, you may receive an error saying that your changes to those files will be overwritten, and that the pull was aborted. In that case, simply delete those files, and you will be able to pull in the up-to-date versions.
 - Enter the cone-db directory in your VS code terminal. Your virtual environment (refer to the [VS Code Python Setup](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) page of the wiki) should activate automatically. You will know it is active if a green "(venv)" shows up next to your command line in the terminal. If it does not, run the following command. Replace *path_to_your_conedb* with the rest of the file path.
 ```
 & *path_to_your_conedb>*\cone-db\venv\Scripts\Activate.ps1  
