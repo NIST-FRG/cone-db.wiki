@@ -81,5 +81,11 @@ python3 -m streamlit run Cone_Main.py (Mac)
 ```
 git reset HEAD~#
 ```
-where # is the number of commits within your pull request. This will revert those commits and unadd all of the files from your staging area. All of the changes you made to the files will still exist. You can then make the necessary corrections and redo your commit and pull request.
+- where # is the number of commits within your pull request. This will revert those commits and unadd all of the files from your staging area. All of the changes you made to the files will still exist. You can then make the necessary corrections and redo your commit and pull request. Note also that when you reset, you will need to force push the changes to your origin:
+
+```
+git push origin main -f
+```
+
+
 - To re-SmURF a file, you can add it to the Queue in metadata search in 2 ways. One is to set the status to SmURFed and find the new file name you created. Do this for minor changes where the file name will remain the same. The other is to set the status to All (Parsed Versions) and queue the original testname. This can be done in all cases. In both cases, the parsed version of the file located within your explorer will be added to the Queue to be modified.
