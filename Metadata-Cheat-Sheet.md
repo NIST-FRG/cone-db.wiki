@@ -11,6 +11,7 @@ These fields are required and must be filled out correctly.
 | Test Date | Format as `12 MAY 1987`, `12 MAY 87`, `5/12/87`, `5/12/1987` or ISO standard `1987-05-12` and `1987-05-12T12:46:00` |
 | Heat Flux (kW/m²) | Example = `50` |
 | Orientation | `Vertical` or `Horizontal` |
+| Report Name| Name of the report/paper, with code if it exists: Example = "NBSIR 88-4003 Flammability Charateristics of Electrical Cables Using the Cone Calorimeter"|
 
 ---
 
