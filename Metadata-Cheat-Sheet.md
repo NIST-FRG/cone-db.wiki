@@ -30,6 +30,8 @@ These fields should be filled out when available.
 | Edge Frame | Boolean or None if unknown |
 | Grid | Boolean or None if unknown |
 | Ignition Source | "Spark Igniter", "Pilot Flame", "No Source", or None if unknown |
+
+For the final 3 parameters, these should be consistent among a test series. For instance, if 3 of the same material/flux/orientation are run in the same test, but one of them does not explicitly say it has a grid while the others do, that test should be assumed to have a grid.
 ---
 
 ## DO NOT TOUCH
