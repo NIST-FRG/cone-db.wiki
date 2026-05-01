@@ -27,8 +27,9 @@ These fields should be filled out when available.
 | Separation (mm) | Float |
 | t_ignition (s) | Float |
 | t_flameout (s) | Float |
-| Report Name | String |
-
+| Edge Frame | Boolean or None if unknown |
+| Grid | Boolean or None if unknown |
+| Ignition Source | "Spark Igniter", "Pilot Flame", "No Source", or None if unknown |
 ---
 
 ## DO NOT TOUCH
