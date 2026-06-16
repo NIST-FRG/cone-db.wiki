@@ -16,22 +16,22 @@ These fields are required and must be filled out correctly.
 ---
 
 ## IMPORTANT
-These fields should be filled out when available.
+These fields should be filled out when available. Bold parameters are included in the optional parameters of the test name. For these, the label in the value column in parenthesis shows how it will be displayed in the test name.
 
 | Key | Value |
 |-----|-------|
 | Sample Mass (g) | Float |
 | Residual Mass (g) | Float |
-| Thickness (mm) | Float |
+| *Thickness (mm)* | Float (#p#mm - rounded to nearest .5mm) |
 | Surface Area (m²) | Float |
 | Separation (mm) | Float |
 | t_ignition (s) | Float |
 | t_flameout (s) | Float |
-| Edge Frame | Boolean or None if unknown |
-| Grid | Boolean or None if unknown |
-| Ignition Source | "Spark Igniter", "Pilot Flame", "No Source", or None if unknown |
+| *Edge Frame* | Boolean (F/nF) or None if unknown |
+| *Grid* | Boolean (G/nG) or None if unknown |
+| *Ignition Source* | "Spark Igniter" (Spk), "Pilot Flame" (Pilot), "No Source" (nIgn), or None if unknown |
 
-For the final 3 parameters, these should be consistent among a test series. For instance, if 3 of the same material/flux/orientation are run in the same test, but one of them does not explicitly say it has a grid while the others do, that test should be assumed to have a grid.
+For the bolded parameters, these should be consistent among a test series. For instance, if 3 of the same material/flux/orientation are run in the same test, but one of them does not explicitly say it has a grid while the others do, that test should be assumed to have a grid.
 ---
 
 ## DO NOT TOUCH
