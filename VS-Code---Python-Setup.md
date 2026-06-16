@@ -19,21 +19,23 @@ python -m venv venv (Windows)
 python3 -m venv venv (Mac)
 ```
 
-This creates the virtual environment. To have this environment run every time you open the directory, enter
+This creates the virtual environment. To have this environment run every time you open the directory, open the folder ".vscode" at the root of the cone-db repository. If this does not enter the following command into your terminal: 
 
 ```
 mkdir .vscode
 ```
-to generate the folder that will store your enviornment settings file.
-
-Within this folder, create a file called "settings.json." Copy the following text, where ${workspaceFolder} is the path to your cone-db directory.
-
+Within this folder, there is a file called "settings.json." Create the file if it does not exist. The following text will be in that file [copy it in if your are creating the file]:
 {
-    "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+    "python.defaultInterpreterPath": "*****Root\\To\\ConeDB****\\cone-db\\venv\\Scripts\\python.exe",
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
     "python.linting.enabled": true,
     "python.formatting.provider": "black",
-    "editor.formatOnSave": true
+    "editor.formatOnSave": true,
+    "git.ignoreLimitWarning": true
 }
+
+Replace "*****Root\\To\\ConeDB****" with the file path leading to your copy of the cone-db. For example: ""C:\\Users\\rtg4\\Documents\\GitHub\\NIST-FRG\\cone-db\\venv\\Scripts\\python.exe".
 
 Kill and reopen your terminal in VS Code. After a moment, a green (venv) should show up next to your command line.
 
