@@ -11,12 +11,12 @@ These fields are required and must be filled out correctly.
 | Test Date | Format as `12 MAY 1987`, `12 MAY 87`, `5/12/87`, `5/12/1987` or ISO standard `1987-05-12` and `1987-05-12T12:46:00` |
 | Heat Flux (kW/m²) | Example = `50` |
 | Orientation | `Vertical` or `Horizontal` |
-| Report Name| Name of the report/paper, with code if it exists: Example = "NBSIR 88-4003 Flammability Charateristics of Electrical Cables Using the Cone Calorimeter"|
+| Report Name| Name of the report/paper, with code if it exists: Example = "NBSIR 88-4003 Flammability Characteristics of Electrical Cables Using the Cone Calorimeter"|
 
 ---
 
 ## IMPORTANT
-These fields should be filled out when available. Bold parameters are included in the optional parameters of the test name. For these, the label in the value column in parenthesis shows how it will be displayed in the test name.
+These fields should be filled out when available. Italicized parameters are included in the optional parameters of the test name. For these, the label in the value column in parenthesis shows how it will be displayed in the test name.
 
 | Key | Value |
 |-----|-------|
@@ -31,7 +31,7 @@ These fields should be filled out when available. Bold parameters are included i
 | *Grid* | Boolean (G/nG) or None if unknown |
 | *Ignition Source* | "Spark Igniter" (Spk), "Pilot Flame" (Pilot), "No Source" (nIgn), or None if unknown |
 
-For the bolded parameters, these should be consistent among a test series. For instance, if 3 of the same material/flux/orientation are run in the same test, but one of them does not explicitly say it has a grid while the others do, that test should be assumed to have a grid.
+For the italicized parameters, these should be consistent among a test series. For instance, if 3 of the same material/flux/orientation are run in the same test, but one of them does not explicitly say it has a grid while the others do, that test should be assumed to have a grid.
 ---
 
 ## DO NOT TOUCH
