@@ -90,3 +90,14 @@ git push origin main -f
 
 
 - To re-SmURF a file, you can add it to the Queue in metadata search in 2 ways. One is to set the status to SmURFed and find the new file name you created. Do this for minor changes where the file name will remain the same. The other is to set the status to All (Parsed Versions) and queue the original testname. This can be done in all cases. In both cases, the parsed version of the file located within your explorer will be added to the Queue to be modified.
+
+
+- Preparsing Files:
+As part of llamaing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
+1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the ReLlamma 2026 subfolder within the Llama Time Drive.
+2. Download the markdown files, and drop them into the folder  ..cone-db/data/raw/Box/Unsorted_new
+3. Run the script DetectFormat_Cone.py; this will seperate the markdowns into folders based on type: md_A_new, md_B_new, and md_C_new.
+4. Before running the preparsing script, scan through each markdown file. Make sure that a) the test numbers are continuous, b) the data is continuous, c) the column headers do not have typos, d) the table format is consitently pipe (|) delimited. Make corrections as needed, this may include rellamaing certain pages of the pdf that were incorrect or did not get placed in the markdowm.
+5. Once the markdown files look correct, run the relevant preparse script (Preparse_Cone-mdA_2.py, Preparse_Cone-mdB_2.py, Preparse_Cone-mdC_2.py). If all markdown files are formatted correctly, they should preparse. The printout will show you if something did not preparse properly. Normally this will be a test number error or a similar formatting issue.
+6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
+7. When you believe your fresh prepased files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
