@@ -3,11 +3,11 @@ The Cone Calorimeter was developed in 1982 as a mechanism to calculate the heat 
 
 
 ### Getting Started
-0. Create a Github User Account
-1. [Install Git Bash; Fork and clone the cone-db repo](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started)
-2. [Install Python 3.12](https://www.python.org/downloads/release/python-31210/)
-3. Follow [these instructions](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) to install and set up VS Code
-4. Install a LaTeX editor, like [TeXstudio](https://www.texstudio.org/), that will allow you to contribute to (write, edit, and compile) technical documents related to this project.
+0. Create a Github User Account [5 min]
+1. [Install Git Bash; Fork and clone the cone-db repo](https://github.com/NIST-FRG/cone-db/wiki/Git-Notes-Getting-Started) [10 min]
+2. [Install Python 3.12](https://www.python.org/downloads/release/python-31210/) [5 min]
+3. Follow [these instructions](https://github.com/NIST-FRG/cone-db/wiki/VS-Code---Python-Setup) to install and set up VS Code [10 min]
+4. Install a LaTeX editor, like [TeXstudio](https://www.texstudio.org/), that will allow you to contribute to (write, edit, and compile) technical documents related to this project. New to Git/LaTeX? Try compiling ..\DOCUMENTS\Wood_Report\TN_Wood.tex [5 min]
 
 ### Role of SmURF in Data Processing
 The cone database repository consists of two stages of data for each test: **Parsed** and **Prepared-Final**
