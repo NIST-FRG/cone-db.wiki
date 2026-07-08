@@ -91,7 +91,7 @@ git push origin main -f
 
 - To re-SmURF a file, you can add it to the Queue in metadata search in 2 ways. One is to set the status to SmURFed and find the new file name you created. Do this for minor changes where the file name will remain the same. The other is to set the status to All (Parsed Versions) and queue the original testname. This can be done in all cases. In both cases, the parsed version of the file located within your explorer will be added to the Queue to be modified.
 
-###Additional SmURF Tasks
+### Additional SmURF Tasks
 Llama Parse:
 A large portion of the legacy data to be processed was stored in physical files. These files have been scanned to pdfs, but must be further processed to become machine readable. 
 1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process.
@@ -111,3 +111,58 @@ After llama parsing, we will need to preparse markdown files into data csv and m
 5. Once the markdown files look correct, run the relevant preparse script (Preparse_Cone-mdA_2.py, Preparse_Cone-mdB_2.py, Preparse_Cone-mdC_2.py). If all markdown files are formatted correctly, they should preparse. The printout will show you if something did not preparse properly. Normally this will be a test number error or a similar formatting issue.
 6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
 7. When you believe your fresh prepased files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
+
+Generating Material Metadata:
+As part of SmURFing, you have generated several Material IDs for test samples found in legacy reports. While the individual test metadata contains some material information, we need to generate a Material Metadata file containing a full material description and averaged test parameters.
+1. Make a copy of the file Material_Metadata_Template.json within ...cone-db/Metadata/Materials
+2. Change the name of this copy to the *Material ID*.
+3. Fill out the metadata fields as completely as possible 
+{
+    *"Common Names": "BMI-Graphite Fibers Panels",
+    "Material ID": "Composite-BMIResin-NBSIR883733",
+    "CAS Number": null,
+    "Trade Name": null,
+    "Model Number": null,
+    "Manufacturer": null,
+    "Country of Origin": null,
+    "Distributor / Harvesting Site": null,
+    "Date Acquired": null,
+    "Description": {
+        "Color": null,
+        "Shape": null,
+        "Finish": null,
+        "Form": null,
+        "Thickness": null,
+        "Notes": "Bismaleimide (BMI) epoxy panel with graphite fiber reinforcement"
+    },
+    "Categories": {
+        "NFIRS": null,
+        "Synthetic/ Natural/ Vegetation": "Synthetic",
+        "Copolymer/ Homopolymer/ Composite": "Composite",
+        "Thermoset/ Thermoplastic": null,
+        "Composite Layers": null,
+        "Additives": {
+            "Plasticizers": {
+                "Name": null,
+                "Weight %": null
+            },
+            "Stabilizer": {
+                "Name": null,
+                "Weight %": null
+            },
+            "Flame Retardant": {
+                "Name": null,
+                "Weight %": null
+            },
+            "Colorant": {
+                "Name": null,
+                "Weight %": null
+            },
+            "UV Stabilizer": {
+                "Name": null,
+                "Weight %": null
+            }
+        }
+    },
+    "Molecular Weight": null
+}
