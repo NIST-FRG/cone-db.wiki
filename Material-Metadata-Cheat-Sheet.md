@@ -1,8 +1,8 @@
 Bolded values are critical and must be filled in. Otherwise, complete as well as possible with the given info.
 | Key | Value |
 |-----|-------|
-| *Common Names* | what the material is called, similar to the material name field|
-| *Material ID* | The exact material ID|
+| **Common Names** | what the material is called, similar to the material name field|
+| **Material ID** | The exact material ID|
 | CAS Number | self explanatory |
 | Trade Name | Name given by company |
 | Model Number | self explanatory |
@@ -16,11 +16,11 @@ Bolded values are critical and must be filled in. Otherwise, complete as well as
 | Description - Form | board, foam, rods, etc.. |
 | Description - Thickness | only fill in if all samples of this material have the same thickness |
 | Description - Notes | Any other info you deem relevant to id |
-| *Categories - NFIRS* | list of options below, pick one |
+| **Categories - NFIRS** | list of options below, pick one |
 | Categories - Synthetic/ Natural/ Vegetation | one of these three words (vegetation for woods, natural for natural polymers like cotton) or blank |
 | Categories - Copolymer/ Homopolymer/ Composite | one of these three or blank (leave blank for layered material like upholstery|
 | Categories - Thermoset/ Thermoplastic | if synthetic polymer, one of these two |
-| Composite Layers | Only fill out for a layered materials. Not all layers should be filled in, only those that exist. For non layered materials, delete the entire subdictionary and replace it with null|
+| **Composite Layers** | Only fill out for a layered materials. Not all layers should be filled in, only those that exist. For non layered materials, delete the entire subdictionary and replace it with null|
 | Additives | fill out if present or leave blank |
 | Molecular Weight | if polymer and MW is given |
 
