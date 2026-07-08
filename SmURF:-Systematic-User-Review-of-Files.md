@@ -91,9 +91,19 @@ git push origin main -f
 
 - To re-SmURF a file, you can add it to the Queue in metadata search in 2 ways. One is to set the status to SmURFed and find the new file name you created. Do this for minor changes where the file name will remain the same. The other is to set the status to All (Parsed Versions) and queue the original testname. This can be done in all cases. In both cases, the parsed version of the file located within your explorer will be added to the Queue to be modified.
 
+###Additional SmURF Tasks
+Llama Parse:
+A large portion of the legacy data to be processed was stored in physical files. These files have been scanned to pdfs, but must be further processed to become machine readable. 
+1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process.
+2. Go to the [LlamaParse Website](https://www.llamaindex.ai/llamaparse), click "try for free" to create a free account or login.
+3. Once logged in, go to the "Parse" page on the left side bar, and drop one pdf into the drag and drop window.
+3. Under "Configuration", select "Agentic Plus 45 cr". Then, click "Advanced Settings"
+4. Under "Advanced Settings", toggle "Enable Cost Optimizer" and "Output tables as markdown".
+5. Click "Run Parse" at the bottom right of the screnn, and download the output as a .md file when complete.
 
-- Preparsing Files:
-As part of llamaing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
+
+Preparsing Files:
+After llama parsing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
 1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the ReLlamma 2026 subfolder within the Llama Time Drive.
 2. Download the markdown files, and drop them into the folder  ..cone-db/data/raw/Box/Unsorted_new
 3. Run the script DetectFormat_Cone.py; this will seperate the markdowns into folders based on type: md_A_new, md_B_new, and md_C_new.
