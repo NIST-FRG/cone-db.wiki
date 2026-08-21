@@ -37,6 +37,7 @@ After llama parsing, we will need to preparse markdown files into data csv and m
 6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
 7. (On-Site SmURFs) When you believe your fresh preparsed files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
 8. (Remote SmURFs) When you believe your fresh preparsed files are correct, copy them to the Llamatime google drive (Llama Time / All Preparse Data / Box / md_A,B,orC). Because multiple SmURFs will be active, be sure to regularly pull down new preparsed data to your local directory (..cone-db/data/preparsed/Box/md_A,B,orC). This ensures data will not be continuously preparsed and that everyone has all the preparsed data to parse.
+9. When a markdown file has been preparsed, move it to the subfolder "Already Preparsed" within  "ReLlama 2026"
 
 *Note*: Adminstrators will regularly move preparsed data between the Llamatime Google Drive and elwood shared drive to ensure both locations contain all preparsed data.
 
