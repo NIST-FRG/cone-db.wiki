@@ -16,7 +16,7 @@ The cone database repository consists of two stages of data for each test: **Par
 - For a more detailed description of the data processing workflow, see the [Scripts README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/README.md)
 
 ### Generating Data to SmURF
-Llama Parse:
+**Llama Parse**:
 A large portion of the legacy data to be processed was stored in physical files. These files have been scanned to pdfs, but must be further processed to become machine readable. 
 1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process. Specifically, pdfs needing to be converted to markdown are located in "Llama Time / Scanned Files / ReLlama 2026 / PDFs to RelLama".
 2. Go to the [LlamaParse Website](https://www.llamaindex.ai/llamaparse), click "try for free" to create a free account or login.
@@ -27,7 +27,7 @@ A large portion of the legacy data to be processed was stored in physical files.
 6. If the output markdown has nonsensical characters, try using the 10 credit option without the cost optimizer. 
 
 
-Preparsing Files:
+**Preparsing Files**:
 After llama parsing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
 1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the ReLlamma 2026 subfolder within the Llama Time Drive.
 2. Download the markdown files, and drop them into the folder  ..cone-db/data/raw/Box/Unsorted_new
@@ -35,14 +35,16 @@ After llama parsing, we will need to preparse markdown files into data csv and m
 4. Before running the preparsing script, scan through each markdown file. Make sure that a) the test numbers are continuous, b) the data is continuous, c) the column headers do not have typos, d) the table format is consistently pipe (|) delimited. Make corrections as needed, this may include rellamaing certain pages of the pdf that were incorrect or did not get placed in the markdown.
 5. Once the markdown files look correct, run the relevant preparse script (Preparse_Cone-mdA_2.py, Preparse_Cone-mdB_2.py, Preparse_Cone-mdC_2.py). If all markdown files are formatted correctly, they should preparse. The printout will show you if something did not preparse properly. Normally this will be a test number error or a similar formatting issue.
 6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
-7(On NIST Campus). When you believe your fresh preparsed files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
-7(Remote SmURFs). When you believe your fresh preparsed files are correct, copy them to the Llamatime google drive (Llama Time / All Preparse Data / Box / md_A,B,orC). Because multiple SmURFs will be active, be sure to regularly pull down new preparsed data to your local directory (..cone-db/data/preparsed/Box/md_A,B,orC). This ensures data will not be continuously preparsed and that everyone has all the preparsed data to parse.
+7. (On-Site SmURFs) When you believe your fresh preparsed files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
+8. (Remote SmURFs) When you believe your fresh preparsed files are correct, copy them to the Llamatime google drive (Llama Time / All Preparse Data / Box / md_A,B,orC). Because multiple SmURFs will be active, be sure to regularly pull down new preparsed data to your local directory (..cone-db/data/preparsed/Box/md_A,B,orC). This ensures data will not be continuously preparsed and that everyone has all the preparsed data to parse.
+
 *Note*: Adminstrators will regularly move preparsed data between the Llamatime Google Drive and elwood shared drive to ensure both locations contain all preparsed data.
 
-Parsing Files:
+**Parsing Files**:
 Preparsed data and metadata are converted to a standardized format and pulled into the Parsed stage of your local Repository. These scripts also generate parsed data csvs, which are not version controlled.
-On-Site SmURFs: Run the parsing scripts Parse_Cone-mdA,B,orC.py to parse the data on the elwood server.
-Remote SmURFs: Run the parsing scripts Parse_Cone-local-mdA,B,orC.py to parse data from (..cone-db/data/preparsed/Box/md_A,B,orC). This process requires you regularly download preparsed data from the Llama Time google drive to stay up to date.
+
+- On-Site SmURFs: Run the parsing scripts Parse_Cone-mdA,B,orC.py to parse the data on the elwood server.
+- Remote SmURFs: Run the parsing scripts Parse_Cone-local-mdA,B,orC.py to parse data from (..cone-db/data/preparsed/Box/md_A,B,orC). This process requires you regularly download preparsed data from the Llama Time google drive to stay up to date.
 
 
 ### Daily Workflow
