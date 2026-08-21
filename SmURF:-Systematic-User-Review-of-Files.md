@@ -15,6 +15,36 @@ The cone database repository consists of two stages of data for each test: **Par
 - During the SmURF process, **Parsed** files are reviewed, modified, and renamed for export to the **Prepared-Final** stage, where they can be incorporated into the greater Material Flammability Database.
 - For a more detailed description of the data processing workflow, see the [Scripts README](https://github.com/NIST-FRG/cone-db/blob/main/scripts/README.md)
 
+### Generating Data to SmURF
+Llama Parse:
+A large portion of the legacy data to be processed was stored in physical files. These files have been scanned to pdfs, but must be further processed to become machine readable. 
+1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process. Specifically, pdfs needing to be converted to markdown are located in "Llama Time / Scanned Files / ReLlama 2026 / PDFs to RelLama".
+2. Go to the [LlamaParse Website](https://www.llamaindex.ai/llamaparse), click "try for free" to create a free account or login.
+3. Once logged in, go to the "Parse" page on the left side bar, and drop one pdf into the drag and drop window.
+3. Under "Configuration", select "Agentic Plus 45 cr". Then, click "Advanced Settings"
+4. Under "Advanced Settings", toggle "Enable Cost Optimizer" and "Output tables as markdown".
+5. Click "Run Parse" at the bottom right of the screen, and download the output as a .md file when complete.
+6. If the output markdown has nonsensical characters, try using the 10 credit option without the cost optimizer. 
+
+
+Preparsing Files:
+After llama parsing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
+1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the ReLlamma 2026 subfolder within the Llama Time Drive.
+2. Download the markdown files, and drop them into the folder  ..cone-db/data/raw/Box/Unsorted_new
+3. Run the script DetectFormat_Cone.py; this will separate the markdowns into folders based on type: md_A_new, md_B_new, and md_C_new.
+4. Before running the preparsing script, scan through each markdown file. Make sure that a) the test numbers are continuous, b) the data is continuous, c) the column headers do not have typos, d) the table format is consistently pipe (|) delimited. Make corrections as needed, this may include rellamaing certain pages of the pdf that were incorrect or did not get placed in the markdown.
+5. Once the markdown files look correct, run the relevant preparse script (Preparse_Cone-mdA_2.py, Preparse_Cone-mdB_2.py, Preparse_Cone-mdC_2.py). If all markdown files are formatted correctly, they should preparse. The printout will show you if something did not preparse properly. Normally this will be a test number error or a similar formatting issue.
+6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
+7(On NIST Campus). When you believe your fresh preparsed files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
+7(Remote SmURFs). When you believe your fresh preparsed files are correct, copy them to the Llamatime google drive (Llama Time / All Preparse Data / Box / md_A,B,orC). Because multiple SmURFs will be active, be sure to regularly pull down new preparsed data to your local directory (..cone-db/data/preparsed/Box/md_A,B,orC). This ensures data will not be continuously preparsed and that everyone has all the preparsed data to parse.
+*Note*: Adminstrators will regularly move preparsed data between the Llamatime Google Drive and elwood shared drive to ensure both locations contain all preparsed data.
+
+Parsing Files:
+Preparsed data and metadata are converted to a standardized format and pulled into the Parsed stage of your local Repository. These scripts also generate parsed data csvs, which are not version controlled.
+On-Site SmURFs: Run the parsing scripts Parse_Cone-mdA,B,orC.py to parse the data on the elwood server.
+Remote SmURFs: Run the parsing scripts Parse_Cone-local-mdA,B,orC.py to parse data from (..cone-db/data/preparsed/Box/md_A,B,orC). This process requires you regularly download preparsed data from the Llama Time google drive to stay up to date.
+
+
 ### Daily Workflow
 The daily workflow for SmURFing is as follows:
 - Beginning of Day: In git bash (or terminal on Mac), cd into the cone-db directory, and pull in any upstream changes using the following command. Any changes to the scripts or files SmURFed by others will be brought into your local repo. For safety, immediately push these changes to your online fork.
@@ -53,6 +83,12 @@ python3 -m streamlit run Cone_Main.py (Mac)
      - When inputting metadata, be sure to click the "Save Metadata" button occasionally, especially if you are going to change tabs or close out in the middle of processing a test. This will ensure changes you have made remain.
      - When you have finished processing a test, make sure you have given it a material ID that links to the publication/report and that all changes are saved. Click the "Export Data and Metadata" button to move the test from your explorer to the prepared-final stage of processing. A csv data file containing your edited data and a json metadata file containing your updated metadata are created, both with the naming convention *materialID*_*heatflux*_*vert/hor*_[*optional-parameters*]_R*replicate#*.The optional parameters are not essential for the generation of a test name, but they will be populated whenever the relevant parameters exist in the metadata. The optional parameters are formatted as *thickness-ignition-frame-grid*, with only those present being populated. See the [Metadata Cheat Sheet](https://github.com/NIST-FRG/cone-db/wiki/Metadata-Cheat-Sheet) for more information. The parsed metadata file is also updated so its contents match that of the prepared version, but it keeps the original file name.
 
+- Generating Material Metadata:
+As part of SmURFing, you have generated several Material IDs for test samples found in legacy reports. While the individual test metadata contains some material information, we need to generate a Material Metadata file containing a full material description and averaged test parameters.
+     - Make a copy of the file Material_Metadata_Template.json within ...cone-db/Metadata/Materials
+     - Change the name of this copy to the *Material ID*.
+     - Fill out the metadata fields as completely as possible. Please refer to the [Metadata Cheat Sheet](https://github.com/NIST-FRG/cone-db/wiki/Metadata-Cheat-Sheet) for specifics, as you did for test metadata.
+
 - Sending files to the upstream repository: You have now SmURFed several tests, and they have been prepared in your local clone of the repo. You now must send them upstream so everyone will have your changes.
      - For each test you modify, there are three files which must be version controlled: the prepared final csv data file and both the parsed and prepared final versions of the metadata. Relative to the cone-db directory, these tests can be found in the following locations, where *original source* refers to the value of the metadata item "Original Source."
           - Prepared Data: Exp-Data_Prepared-Final/*original source*/*newfilename*.csv
@@ -90,33 +126,6 @@ git push origin main -f
 
 
 - To re-SmURF a file, you can add it to the Queue in metadata search in 2 ways. One is to set the status to SmURFed and find the new file name you created. Do this for minor changes where the file name will remain the same. The other is to set the status to All (Parsed Versions) and queue the original testname. This can be done in all cases. In both cases, the parsed version of the file located within your explorer will be added to the Queue to be modified.
-
-### Additional SmURF Tasks
-Llama Parse:
-A large portion of the legacy data to be processed was stored in physical files. These files have been scanned to pdfs, but must be further processed to become machine readable. 
-1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process.
-2. Go to the [LlamaParse Website](https://www.llamaindex.ai/llamaparse), click "try for free" to create a free account or login.
-3. Once logged in, go to the "Parse" page on the left side bar, and drop one pdf into the drag and drop window.
-3. Under "Configuration", select "Agentic Plus 45 cr". Then, click "Advanced Settings"
-4. Under "Advanced Settings", toggle "Enable Cost Optimizer" and "Output tables as markdown".
-5. Click "Run Parse" at the bottom right of the screnn, and download the output as a .md file when complete.
-
-
-Preparsing Files:
-After llama parsing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
-1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the ReLlamma 2026 subfolder within the Llama Time Drive.
-2. Download the markdown files, and drop them into the folder  ..cone-db/data/raw/Box/Unsorted_new
-3. Run the script DetectFormat_Cone.py; this will seperate the markdowns into folders based on type: md_A_new, md_B_new, and md_C_new.
-4. Before running the preparsing script, scan through each markdown file. Make sure that a) the test numbers are continuous, b) the data is continuous, c) the column headers do not have typos, d) the table format is consitently pipe (|) delimited. Make corrections as needed, this may include rellamaing certain pages of the pdf that were incorrect or did not get placed in the markdowm.
-5. Once the markdown files look correct, run the relevant preparse script (Preparse_Cone-mdA_2.py, Preparse_Cone-mdB_2.py, Preparse_Cone-mdC_2.py). If all markdown files are formatted correctly, they should preparse. The printout will show you if something did not preparse properly. Normally this will be a test number error or a similar formatting issue.
-6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
-7. When you believe your fresh prepased files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
-
-Generating Material Metadata:
-As part of SmURFing, you have generated several Material IDs for test samples found in legacy reports. While the individual test metadata contains some material information, we need to generate a Material Metadata file containing a full material description and averaged test parameters.
-1. Make a copy of the file Material_Metadata_Template.json within ...cone-db/Metadata/Materials
-2. Change the name of this copy to the *Material ID*.
-3. Fill out the metadata fields as completely as possible. Please refer to the [Metadata Cheat Sheet](https://github.com/NIST-FRG/cone-db/wiki/Metadata-Cheat-Sheet) for specifics, as you did for test metadata.
 
 
 
