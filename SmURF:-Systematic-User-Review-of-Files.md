@@ -21,10 +21,10 @@ A large portion of the legacy data to be processed was stored in physical files.
 1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process. Specifically, pdfs needing to be converted to markdown are located in "Llama Time / Scanned Files / ReLlama 2026 / PDFs to RelLama".
 2. Go to the [LlamaParse Website](https://www.llamaindex.ai/llamaparse), click "try for free" to create a free account or login.
 3. Once logged in, go to the "Parse" page on the left side bar, and drop one pdf into the drag and drop window.
-3. Under "Configuration", select "Agentic Plus 45 cr". Then, click "Advanced Settings"
+3. Under "Configuration", select "Agentic 10 cr". Then, click "Advanced Settings"
 4. Under "Advanced Settings", toggle "Enable Cost Optimizer" and "Output tables as markdown".
 5. Click "Run Parse" at the bottom right of the screen, and download the output as a .md file when complete.
-6. If the output markdown has nonsensical characters, try using the 10 credit option without the cost optimizer. 
+6. If the output markdown has nonsensical characters, try using the 45 credit option without the cost optimizer. 
 
 
 **Preparsing Files**:
