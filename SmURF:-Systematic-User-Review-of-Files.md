@@ -18,21 +18,22 @@ The cone database repository consists of two stages of data for each test: **Par
 ### Generating Data to SmURF
 **Llama Parse**:
 A large portion of the legacy data to be processed was stored in physical files. These files have been scanned to pdfs, but must be further processed to become machine readable. 
-1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process. Specifically, pdfs needing to be converted to markdown are located in "Llama Time / Scanned Files / ReLlama 2026 / PDFs to RelLama".
+1. The pdf files will be located on the shared google drive "Llama Time", locate and download the pdfs you would like to process. Specifically, pdfs needing to be converted to markdown are located in "Llama Time / Scanned Files / ReLlama 2026 / PDFs to ReLlama".
 2. Go to the [LlamaParse Website](https://www.llamaindex.ai/llamaparse), click "try for free" to create a free account or login.
 3. Once logged in, go to the "Parse" page on the left side bar, and drop one pdf into the drag and drop window.
 3. Under "Configuration", select "Agentic 10 cr". Then, click "Advanced Settings"
 4. Under "Advanced Settings", toggle "Enable Cost Optimizer" and "Output tables as markdown".
 5. Click "Run Parse" at the bottom right of the screen, and download the output as a .md file when complete.
 6. If the output markdown has nonsensical characters, try using the 45 credit option without the cost optimizer. 
+7. When you have successfully generated a markdown file, move the pdf into the "Already Llama'd" subfolder of "PDFs to ReLlama"
 
 
 **Preparsing Files**:
-After llama parsing, we will need to preparse markdown files into data csv and metadata json files. The steps are as follows
-1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the ReLlamma 2026 subfolder within the Llama Time Drive.
+After llama parsing, we will need to seperate the tests in each markdown file into individual data csv and metadata json files. The steps are as follows
+1. Initially llamaparse a pdf into a markdown files; drop that markdown file into the google drive folder "Llama Time/ReLlama 2026/ Markdowns to Preparse".
 2. Download the markdown files, and drop them into the folder  ..cone-db/data/raw/Box/Unsorted_new
-3. Run the script DetectFormat_Cone.py; this will separate the markdowns into folders based on type: md_A_new, md_B_new, and md_C_new.
-4. Before running the preparsing script, scan through each markdown file. Make sure that a) the test numbers are continuous, b) the data is continuous, c) the column headers do not have typos, d) the table format is consistently pipe (|) delimited. Make corrections as needed, this may include rellamaing certain pages of the pdf that were incorrect or did not get placed in the markdown.
+3. Run the script DetectFormat_Cone.py; this will separate the markdowns into folders based on type: md_A_new, md_B_new, and md_C_new. After sorting, select a format to preparse, and delete all except a few (~5 files) to avoid missing errors (the files will still exist in 'Unsorted_new' to be re-sorted).
+4. Before running the preparsing script, scan through each markdown file you wish to process. Make sure that a) the test numbers are continuous, b) the data is continuous, c) the column headers do not have typos, d) the table format is consistently pipe (|) delimited. Make corrections as needed, this may include rellamaing certain pages of the pdf that were incorrect or did not get placed in the markdown.
 5. Once the markdown files look correct, run the relevant preparse script (Preparse_Cone-mdA_2.py, Preparse_Cone-mdB_2.py, Preparse_Cone-mdC_2.py). If all markdown files are formatted correctly, they should preparse. The printout will show you if something did not preparse properly. Normally this will be a test number error or a similar formatting issue.
 6. Spot check the output data and metadata files for each test (..cone-db/data/preparsed/Box/md_A,B,orC) to make sure they are correct and complete.
 7. (On-Site SmURFs) When you believe your fresh preparsed files are correct, copy them into the elwood drive (\\elwood\733\internal\Material-Flam-DB\Cone\Box-PreParsed\md_A,B,orC). If an older version of that file exists, overwrite it.
@@ -44,8 +45,8 @@ After llama parsing, we will need to preparse markdown files into data csv and m
 **Parsing Files**:
 Preparsed data and metadata are converted to a standardized format and pulled into the Parsed stage of your local Repository. These scripts also generate parsed data csvs, which are not version controlled.
 
-- On-Site SmURFs: Run the parsing scripts Parse_Cone-mdA,B,orC.py to parse the data on the elwood server.
-- Remote SmURFs: Run the parsing scripts Parse_Cone-local-mdA,B,orC.py to parse data from (..cone-db/data/preparsed/Box/md_A,B,orC). This process requires you regularly download preparsed data from the Llama Time google drive to stay up to date.
+- On-Site SmURFs: Run the parsing scripts Parse_Cone-mdA,B,orC.py and Parse_Cone-Babrauskas.py to parse the data on the elwood server.
+- Remote SmURFs: Run the parsing scripts Parse_Cone-local-mdA,B,orC.py and Parse_Cone-local-Babrauskas.py to parse data from (..cone-db/data/preparsed/Box/md_A,B,orC). This process requires you regularly download preparsed data from the Llama Time google drive to stay up to date.
 
 
 ### Daily Workflow
